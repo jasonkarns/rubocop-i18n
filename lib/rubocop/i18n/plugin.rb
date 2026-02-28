@@ -26,6 +26,30 @@ module RuboCop
           value: Pathname.new(__dir__).join('../../../config/default.yml')
         )
       end
+
+      class Rails < self
+        def about = super.dup.tap { it.name << '/rails' }
+
+        def rules(_context)
+          LintRoller::Rules.new(
+            config_format: :rubocop,
+            type: :object,
+            value: YAML.safe_load_file(super.value).tap { it["I18n/RailsI18n"]["Enabled"] = true }
+          )
+        end
+      end
+
+      class GetText < self
+        def about = super.dup.tap { it.name << '/gettext' }
+
+        def rules(_context)
+          LintRoller::Rules.new(
+            config_format: :rubocop,
+            type: :object,
+            value: YAML.safe_load_file(super.value).tap { it["I18n/GetText"]["Enabled"] = true }
+          )
+        end
+      end
     end
   end
 end
