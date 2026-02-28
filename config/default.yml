@@ -1,7 +1,4 @@
 ---
-I18n:
-  Enabled: true
-
 I18n/GetText:
   Enabled: false
 
@@ -22,4 +19,7 @@ I18n/RailsI18n:
   Enabled: false
 
 I18n/RailsI18n/DecorateString:
+  Enabled: true
+
+I18n/RailsI18n/DecorateStringFormattingUsingInterpolation:
   Enabled: true
